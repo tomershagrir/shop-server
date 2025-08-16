@@ -8,10 +8,18 @@ import { CatalogController } from './catalog.controller';
 import { CatalogService } from './catalog.service';
 import { AiAnalyzerService } from './services/ai-analyzer.service';
 import { FileProcessorService } from './services/file-processor.service';
+import { RedisService } from 'src/redis/redis.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { CatalogAnalysis, CatalogAnalysisSchema } from 'src/schemas/catalog-analysis.schema';
+import { 
+    AnalyzeCatalogResponseDto, 
+    ProductFromCatalog 
+} from './dto/analyze-catalog-response.dto';
 
 @Module({
     imports: [
         TypeOrmModule.forFeature([Product]),
+        MongooseModule.forFeature([{ name: CatalogAnalysis.name, schema: CatalogAnalysisSchema }]),
         MulterModule.register({
             limits: {
                 fileSize: 10 * 1024 * 1024, // 10MB
@@ -20,12 +28,17 @@ import { FileProcessorService } from './services/file-processor.service';
         }),
         RedisModule
     ],
-    controllers: [CatalogController],
-    providers: [
+    controllers: [
+        CatalogController,
+      ],
+      providers: [
+        AiAnalyzerService,
+        CatalogService,
         CatalogService,
         FileProcessorService,
         AiAnalyzerService,
+        RedisService
     ],
-    exports: [CatalogService]
+    exports: [CatalogService, AiAnalyzerService]
 })
 export class CatalogModule {}

@@ -1,6 +1,6 @@
 // src/app.module.ts
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProductsModule } from './products/products.module';
 import { CartModule } from './cart/cart.module';
@@ -13,12 +13,22 @@ import { Product } from './entity/Product';
 import { CartItem } from './entity/Cart';
 import { Order } from './entity/Order';
 import { StoreSettings } from './entity/StoreSettings';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
     imports: [
         ConfigModule.forRoot({
             isGlobal: true,
         }),
+        MongooseModule.forRootAsync({
+            imports: [ConfigModule],
+            useFactory: async (configService: ConfigService) => ({
+              uri: configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/catalog_db',
+              useNewUrlParser: true,
+              useUnifiedTopology: true,
+            }),
+            inject: [ConfigService],
+          }),
         TypeOrmModule.forRoot({
             type: 'postgres',
             host: process.env.DB_HOST || 'localhost',
@@ -41,5 +51,6 @@ import { StoreSettings } from './entity/StoreSettings';
         StoreModule,
         CatalogModule,
     ],
+  
 })
 export class AppModule {}
