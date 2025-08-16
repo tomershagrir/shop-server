@@ -23,4 +23,8 @@ export class Product {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @Column({ nullable: true })
+    stock: number;
+
 }
