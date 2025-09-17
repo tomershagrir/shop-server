@@ -113,7 +113,7 @@ export class AiAnalyzerService {
     try {
       await this.redis
         .getClient()
-        .setex(cacheKey, this.REDIS_TTL, JSON.stringify(products));
+        .setEx(cacheKey, this.REDIS_TTL, JSON.stringify(products));
     } catch (error) {
       console.warn("Redis cache write error:", error.message);
     }
@@ -248,7 +248,7 @@ export class AiAnalyzerService {
       // Cache image URLs for longer since they're more stable
       await this.redis
         .getClient()
-        .setex(cacheKey, this.REDIS_TTL * 3, JSON.stringify(imageUrls));
+        .setEx(cacheKey, this.REDIS_TTL * 3, JSON.stringify(imageUrls));
     } catch (error) {
       console.warn("Image URLs cache write error:", error.message);
     }
@@ -261,7 +261,7 @@ export class AiAnalyzerService {
       const keys = await this.redis.getClient().keys(searchPattern);
 
       if (keys.length > 0) {
-        return await this.redis.getClient().del(...keys);
+        return await this.redis.getClient().del(keys);
       }
       return 0;
     } catch (error) {

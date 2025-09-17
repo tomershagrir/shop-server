@@ -79,7 +79,7 @@ export class AdminService {
         const title = storeTitleSetting?.value || 'My Shop';
         
         // Cache for 1 hour
-        await this.redisService.getClient().setex('store:title', 3600, title);
+        await this.redisService.getClient().setEx('store:title', 3600, title);
         
         return title;
     }
@@ -102,7 +102,7 @@ export class AdminService {
         await this.storeSettingsRepository.save(storeTitleSetting);
         
         // Update cache
-        await this.redisService.getClient().setex('store:title', 3600, updateStoreTitleDto.title);
+        await this.redisService.getClient().setEx('store:title', 3600, updateStoreTitleDto.title);
         
         return updateStoreTitleDto.title;
     }

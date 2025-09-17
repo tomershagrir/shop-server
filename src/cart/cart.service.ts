@@ -30,7 +30,7 @@ export class CartService {
 
         await this.redisService
             .getClient()
-            .setex(`cart:${userId}`, 3600, JSON.stringify(cart));
+            .setEx(`cart:${userId}`, 3600, JSON.stringify(cart));
 
         return cart;
     }

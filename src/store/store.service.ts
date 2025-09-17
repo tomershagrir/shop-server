@@ -27,7 +27,7 @@ export class StoreService {
         const title = storeTitleSetting?.value || 'My Shop';
         
         // Cache for 1 hour
-        await this.redisService.getClient().setex('store:title', 3600, title);
+        await this.redisService.getClient().setEx('store:title', 3600, title);
         
         return { title };
     }

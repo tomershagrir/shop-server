@@ -27,7 +27,7 @@ export class ProductsService {
         const products = await this.productRepository.find();
         await this.redisService
             .getClient()
-            .setex('products:all', 3600, JSON.stringify(products));
+            .setEx('products:all', 3600, JSON.stringify(products));
 
         return products;
     }
@@ -45,7 +45,7 @@ export class ProductsService {
         if (product) {
             await this.redisService
                 .getClient()
-                .setex(`product:${id}`, 3600, JSON.stringify(product));
+                .setEx(`product:${id}`, 3600, JSON.stringify(product));
         }
 
         return product;
